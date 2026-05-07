@@ -2,14 +2,24 @@ import { useState } from "react";
 import api from "../services/api";
 
 export default function ExpenseForm({ fetchExpenses }) {
-  
-    const [expense, setExpense] = useState({
-        title: "",
-        amount: "",
-        category: "",
+  const categories = [
+    "Food",
+    "Travel",
+    "Bills",
+    "Shopping",
+    "Health",
+    "Education",
+    "Savings",
+    "Other",
+  ];
+
+  const [expense, setExpense] = useState({
+    title: "",
+    amount: "",
+    category: "Food",
   });
 
-    const handleChange = (e) => {
+  const handleChange = (e) => {
     setExpense({
       ...expense,
       [e.target.name]: e.target.value,
@@ -25,7 +35,7 @@ export default function ExpenseForm({ fetchExpenses }) {
       setExpense({
         title: "",
         amount: "",
-        category: "",
+        category: "Food",
       });
 
       fetchExpenses();
@@ -37,41 +47,53 @@ export default function ExpenseForm({ fetchExpenses }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-slate-800 p-4 rounded space-y-4"
+      className="transaction-form"
     >
-      <h2 className="text-xl font-bold">
-        Add Expense
-      </h2>
+      <label className="field-label">
+        Payment name
+        <input
+          type="text"
+          name="title"
+          placeholder="e.g. Client lunch"
+          value={expense.title}
+          onChange={handleChange}
+          className="form-control"
+          required
+        />
+      </label>
 
-      <input
-        type="text"
-        name="title"
-        placeholder="Title"
-        value={expense.title}
-        onChange={handleChange}
-        className="w-full p-3 rounded bg-slate-700"
-      />
+      <label className="field-label">
+        Amount
+        <input
+          type="number"
+          name="amount"
+          placeholder="0"
+          value={expense.amount}
+          onChange={handleChange}
+          className="form-control"
+          min="1"
+          required
+        />
+      </label>
 
-      <input
-        type="number"
-        name="amount"
-        placeholder="Amount"
-        value={expense.amount}
-        onChange={handleChange}
-        className="w-full p-3 rounded bg-slate-700"
-      />
+      <label className="field-label">
+        Category
+        <select
+          name="category"
+          value={expense.category}
+          onChange={handleChange}
+          className="form-control"
+        >
+          {categories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
+        </select>
+      </label>
 
-      <input
-        type="text"
-        name="category"
-        placeholder="Category"
-        value={expense.category}
-        onChange={handleChange}
-        className="w-full p-3 rounded bg-slate-700"
-      />
-
-      <button className="bg-blue-500 px-4 py-2 rounded">
-        Add
+      <button className="primary-action">
+        + Add transaction
       </button>
     </form>
   );

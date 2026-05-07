@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 export default function Login() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -27,8 +29,12 @@ export default function Login() {
         "token",
         response.data.token
       );
+      localStorage.setItem(
+        "user",
+        JSON.stringify(response.data.user)
+      );
 
-      window.location.href = "/dashboard";
+      navigate("/dashboard");
     } catch (error) {
       alert("Login Failed");
       console.log(error);
@@ -36,34 +42,61 @@ export default function Login() {
   };
 
   return (
-    <div className="flex justify-center items-center h-screen">
+    <div className="auth-shell">
+      <div className="auth-preview">
+        <div className="brand-lockup">
+          <div className="brand-mark">F</div>
+          <h2>FinSet</h2>
+        </div>
+        <h1>Manage money with a calmer dashboard.</h1>
+        <p>Track expenses, budgets, reports, and saving goals from one polished workspace.</p>
+        <div className="mini-dashboard">
+          <div><span>Total balance</span><strong>₹1,24,500</strong></div>
+          <div><span>Savings</span><strong>₹42,900</strong></div>
+          <div><span>Budget health</span><strong>86%</strong></div>
+        </div>
+      </div>
       <form
         onSubmit={handleSubmit}
-        className="bg-slate-800 p-8 rounded w-96 space-y-4"
+        className="auth-card"
       >
-        <h1 className="text-3xl font-bold text-center">
-          Login
-        </h1>
+        <span className="section-kicker">Welcome back</span>
+        <h1>Login</h1>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          onChange={handleChange}
-          className="w-full p-3 rounded bg-slate-700"
-        />
+        <label className="field-label">
+          Email
+          <input
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            onChange={handleChange}
+            className="form-control"
+            required
+          />
+        </label>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          onChange={handleChange}
-          className="w-full p-3 rounded bg-slate-700"
-        />
+        <label className="field-label">
+          Password
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter your password"
+            onChange={handleChange}
+            className="form-control"
+            required
+          />
+        </label>
 
-        <button className="w-full bg-green-500 p-3 rounded">
+        <button className="primary-action full-width">
           Login
         </button>
+
+        <p className="auth-switch">
+          Don't have an account?{" "}
+          <Link to="/register">
+            Create one
+          </Link>
+        </p>
       </form>
     </div>
   );

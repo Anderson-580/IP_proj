@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 export default function Register() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -23,7 +25,7 @@ export default function Register() {
 
       alert("Registration Successful");
 
-      window.location.href = "/login";
+      navigate("/login");
     } catch (error) {
       alert("Registration Failed");
       console.log(error);
@@ -31,42 +33,73 @@ export default function Register() {
   };
 
   return (
-    <div className="flex justify-center items-center h-screen">
+    <div className="auth-shell">
+      <div className="auth-preview">
+        <div className="brand-lockup">
+          <div className="brand-mark">F</div>
+          <h2>FinSet</h2>
+        </div>
+        <h1>Start with clean numbers and clearer decisions.</h1>
+        <p>Create your workspace, then build spending reports and goals as your activity grows.</p>
+        <div className="mini-dashboard">
+          <div><span>Reports</span><strong>CSV + Print</strong></div>
+          <div><span>Goals</span><strong>Live progress</strong></div>
+          <div><span>Budget</span><strong>Monthly limit</strong></div>
+        </div>
+      </div>
       <form
         onSubmit={handleSubmit}
-        className="bg-slate-800 p-8 rounded w-96 space-y-4"
+        className="auth-card"
       >
-        <h1 className="text-3xl font-bold text-center">
-          Register
-        </h1>
+        <span className="section-kicker">New workspace</span>
+        <h1>Register</h1>
 
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          onChange={handleChange}
-          className="w-full p-3 rounded bg-slate-700"
-        />
+        <label className="field-label">
+          Name
+          <input
+            type="text"
+            name="name"
+            placeholder="Your name"
+            onChange={handleChange}
+            className="form-control"
+            required
+          />
+        </label>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="Email"
-          onChange={handleChange}
-          className="w-full p-3 rounded bg-slate-700"
-        />
+        <label className="field-label">
+          Email
+          <input
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            onChange={handleChange}
+            className="form-control"
+            required
+          />
+        </label>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          onChange={handleChange}
-          className="w-full p-3 rounded bg-slate-700"
-        />
+        <label className="field-label">
+          Password
+          <input
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            onChange={handleChange}
+            className="form-control"
+            required
+          />
+        </label>
 
-        <button className="w-full bg-blue-500 p-3 rounded">
+        <button className="primary-action full-width">
           Register
         </button>
+
+        <p className="auth-switch">
+          Already have an account?{" "}
+          <Link to="/login">
+            Back to login
+          </Link>
+        </p>
       </form>
     </div>
   );

@@ -2,6 +2,12 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { User } = require("../models");
 
+const publicUser = (user) => ({
+  id: user.id,
+  name: user.name,
+  email: user.email,
+});
+
 exports.register = async (req, res) => {
   const { name, email, password } = req.body;
 
@@ -13,7 +19,7 @@ exports.register = async (req, res) => {
     password: hashed,
   });
 
-  res.json(user);
+  res.json(publicUser(user));
 };
 
 exports.login = async (req, res) => {
@@ -45,5 +51,20 @@ exports.login = async (req, res) => {
     process.env.JWT_SECRET
   );
 
-  res.json({ token });
+  res.json({
+    token,
+    user: publicUser(user),
+  });
+};
+
+exports.me = async (req, res) => {
+  const user = await User.findByPk(req.user.id);
+
+  if (!user) {
+    return res.status(404).json({
+      message: "User not found",
+    });
+  }
+
+  res.json(publicUser(user));
 };
